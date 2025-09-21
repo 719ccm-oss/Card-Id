@@ -1,0 +1,23 @@
+uvicorn app:app --reload
+curl -X POST "http://127.0.0.1:8000/analyze_card/" \
+  -H "accept: application/json" \
+  -H "Content-Type: multipart/form-data" \
+  -F "file=@charizard.jpg"
+{
+  "card": "Charizard Base Set",
+  "estimated_grade": 9.2,
+  "prices": {"low": 200.0, "avg": 400.5, "high": 800.0, "source": "eBay"},
+  "trend": {"trend": "📈 Up 14.4%", "change_pct": 14.4},
+  "recommendation": {
+    "decision": "✅ Worth Grading",
+    "expected_value": 736.0,
+    "trend": "📈 Up 14.4
+curl "http://127.0.0.1:8000/simulate_multi/?card_label=Charizard%20Base%20Set&min_grade=7&max_grade=10&grading_cost=40"
+curl -F "file=@portfolio.csv" "http://127.0.0.1:8000/portfolio_report/?pdf=true" \
+  --output portfolio_report.pdf
+card_label,quantity,grading_cost
+Charizard Base Set,2,40
+Mewtwo Holo,3,30
+Pikachu Promo,5,25
+curl -F "file=@portfolio.csv" "http://127.0.0.1:8000/portfolio_report/?pdf=true" \
+  --output portfolio_report.pdf
